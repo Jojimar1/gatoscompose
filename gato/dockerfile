@@ -1,0 +1,10 @@
+FROM python:3.13
+WORKDIR /urs/local/app  
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+EXPOSE 5000
+RUN useradd app
+USER app
+COPY . .
+
+CMD ["python", "app.py"]
